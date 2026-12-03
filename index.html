@@ -6,125 +6,110 @@
 <title>Kebijakan Privasi — Pembuat Lamaran Kerja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #374151;
-    --accent-dark: #111827;
-    --text: #1F2937;
-    --text-muted: #4B5563;
-    --bg: #F5F6F8;
-    --card-bg: #FFFFFF;
-    --surface-subtle: #F9FAFB;
-    --border: #E5E7EB;
+    --bg-page: #FFFFFF;
+    --bg-subtle: #FAFAFA;
+    --bg-pill: #F4F4F5;
+    --text-primary: #18181B;
+    --text-body: #27272A;
+    --text-muted: #52525B;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --accent: #4B5563;
-      --accent-dark: #F3F4F6;
-      --text: #E5E7EB;
-      --text-muted: #9CA3AF;
-      --bg: #111317;
-      --card-bg: #191C22;
-      --surface-subtle: #20242C;
-      --border: #2B303B;
-    }
-  }
-  :root[data-theme="dark"] {
-    --accent: #4B5563;
-    --accent-dark: #F3F4F6;
-    --text: #E5E7EB;
-    --text-muted: #9CA3AF;
-    --bg: #111317;
-    --card-bg: #191C22;
-    --surface-subtle: #20242C;
-    --border: #2B303B;
-  }
-
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .hero {
-    background: linear-gradient(135deg, #272B33 0%, #16191E 100%);
-    padding: 56px 24px 72px;
+  .header {
+    background-color: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 36px;
     text-align: center;
-    color: #F9FAFB;
-    padding-top: calc(56px + env(safe-area-inset-top, 0px));
   }
 
-  .hero-icon {
-    width: 64px;
-    height: 64px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
+    margin: 0 auto 16px;
+    font-size: 24px;
   }
 
-  .hero h1 {
+  .header h1 {
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(22px, 5vw, 30px);
+    font-size: clamp(22px, 5vw, 28px);
     font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.015em;
   }
 
-  .hero p {
+  .header p {
     font-size: 15px;
-    color: #D1D5DB;
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
   .container {
     max-width: 720px;
-    margin: -40px auto 0;
-    padding: 0 20px 60px;
-    position: relative;
-  }
-
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px 32px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    background-color: var(--bg-page);
   }
 
   .updated-badge {
     display: inline-block;
     font-size: 13px;
     color: var(--text-muted);
-    background: var(--surface-subtle);
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border);
     padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 28px;
+    border-radius: 999px;
+    margin-bottom: 32px;
   }
 
-  section { margin-bottom: 32px; }
-  section:last-child { margin-bottom: 0; }
+  section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
 
   h2 {
     font-family: 'Poppins', sans-serif;
-    font-size: 18px;
+    font-size: 17.5px;
     font-weight: 600;
-    color: var(--accent-dark);
+    color: var(--text-primary);
     margin-bottom: 12px;
     display: flex;
     align-items: center;
@@ -137,47 +122,71 @@
     justify-content: center;
     width: 26px;
     height: 26px;
-    background: var(--accent);
-    color: #FFFFFF;
-    border-radius: 8px;
-    font-size: 13px;
+    background-color: var(--bg-pill);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 600;
     flex-shrink: 0;
   }
 
-  p { color: var(--text); font-size: 15px; margin-bottom: 10px; }
-  p.muted { color: var(--text-muted); }
+  p {
+    color: var(--text-body);
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
 
-  ul, ol { margin: 10px 0 12px 4px; padding-left: 20px; }
-  li { margin-bottom: 6px; font-size: 15px; color: var(--text); }
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul, ol {
+    margin: 10px 0 12px 4px;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--text-body);
+  }
 
   .highlight {
-    background: var(--surface-subtle);
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--border-strong);
     padding: 14px 16px;
     border-radius: 10px;
     font-size: 14.5px;
+    color: var(--text-body);
     margin: 14px 0;
   }
 
-  strong { font-weight: 600; }
+  strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
 
   a {
-    color: var(--accent-dark);
+    color: var(--text-primary);
     text-decoration: none;
-    border-bottom: 1px solid var(--text-muted);
-    transition: opacity 0.15s ease;
+    border-bottom: 1px solid var(--border-strong);
+    transition: border-color 0.15s ease;
   }
-  a:hover { opacity: 0.75; }
+
+  a:hover {
+    border-bottom-color: var(--text-primary);
+  }
 
   .contact-box {
-    background: var(--surface-subtle);
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-top: 12px;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
   }
+
   .contact-row {
     display: flex;
     justify-content: space-between;
@@ -185,153 +194,160 @@
     font-size: 14.5px;
     border-bottom: 1px solid var(--border);
   }
-  .contact-row:last-child { border-bottom: none; }
-  .contact-label { color: var(--text-muted); }
+
+  .contact-row:last-child {
+    border-bottom: none;
+  }
+
+  .contact-label {
+    color: var(--text-muted);
+  }
 
   footer {
     text-align: center;
-    padding: 28px 20px 40px;
+    padding: 24px 20px 40px;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-page);
     color: var(--text-muted);
     font-size: 13px;
   }
 
   @media (max-width: 480px) {
-    .card { padding: 28px 20px; border-radius: 16px; }
+    .header { padding: 36px 20px 28px; }
+    .container { padding: 24px 20px 48px; }
     .contact-row { flex-direction: column; gap: 2px; }
   }
 </style>
 </head>
 <body>
 
-  <div class="hero">
-    <div class="hero-icon">📄</div>
+  <header class="header">
+    <div class="header-icon">📄</div>
     <h1>Kebijakan Privasi</h1>
     <p>Pembuat Lamaran Kerja</p>
-  </div>
+  </header>
 
-  <div class="container">
-    <div class="card">
-      <span class="updated-badge">Terakhir diperbarui: <strong>03 Desember 2026</strong></span>
+  <main class="container">
+    <span class="updated-badge">Terakhir diperbarui: <strong>03 Desember 2026</strong></span>
 
-      <section>
-        <h2><span class="num">1</span> Pendahuluan</h2>
-        <p>Kebijakan Privasi ini menjelaskan bagaimana aplikasi <strong>Pembuat Lamaran Kerja</strong> ("Aplikasi", "kami", dikembangkan oleh <strong>Anseb Studio</strong>) mengumpulkan, menggunakan, dan melindungi informasi Anda saat menggunakan Aplikasi ini.</p>
-        <p>Dengan mengunduh dan menggunakan Aplikasi ini, Anda menyetujui pengumpulan dan penggunaan informasi sesuai dengan kebijakan ini.</p>
-      </section>
+    <section>
+      <h2><span class="num">1</span> Pendahuluan</h2>
+      <p>Kebijakan Privasi ini menjelaskan bagaimana aplikasi <strong>Pembuat Lamaran Kerja</strong> ("Aplikasi", "kami", dikembangkan oleh <strong>Anseb Studio</strong>) mengumpulkan, menggunakan, dan melindungi informasi Anda saat menggunakan Aplikasi ini.</p>
+      <p>Dengan mengunduh dan menggunakan Aplikasi ini, Anda menyetujui pengumpulan dan penggunaan informasi sesuai dengan kebijakan ini.</p>
+    </section>
 
-      <section>
-        <h2><span class="num">2</span> Data yang Kami Kumpulkan</h2>
-        
-        <p><strong>2.1 Data Dokumen (Disimpan Lokal)</strong></p>
-        <p>Data pribadi yang Anda masukkan untuk keperluan pembuatan CV dan surat lamaran kerja meliputi: nama lengkap, posisi, nomor telepon, alamat email, alamat rumah, foto profil, riwayat pendidikan, pengalaman kerja, keahlian, serta data perusahaan yang dituju.</p>
-        <div class="highlight">
-          <strong>Penting:</strong> Seluruh data formulir dokumen dan foto profil ini <strong>disimpan secara lokal di perangkat Anda</strong> (SQLite) dan tidak dikirimkan ke server kami. Kami tidak menyimpan atau membaca isi dari CV Anda.
+    <section>
+      <h2><span class="num">2</span> Data yang Kami Kumpulkan</h2>
+      
+      <p><strong>2.1 Data Dokumen (Disimpan Lokal)</strong></p>
+      <p>Data pribadi yang Anda masukkan untuk keperluan pembuatan CV dan surat lamaran kerja meliputi: nama lengkap, posisi, nomor telepon, alamat email, alamat rumah, foto profil, riwayat pendidikan, pengalaman kerja, keahlian, serta data perusahaan yang dituju.</p>
+      <div class="highlight">
+        <strong>Penting:</strong> Seluruh data formulir dokumen dan foto profil ini <strong>disimpan secara lokal di perangkat Anda</strong> (SQLite) dan tidak dikirimkan ke server kami. Kami tidak menyimpan atau membaca isi dari CV Anda.
+      </div>
+
+      <p style="margin-top:18px"><strong>2.2 Data Akun Pengguna (Firebase Auth &amp; Firestore)</strong></p>
+      <p>Saat Anda membuat akun atau masuk (Login) menggunakan Email atau Google Sign-In, kami mengumpulkan data berikut untuk mengelola akun Anda:</p>
+      <ul>
+        <li>Alamat Email dan User ID unik (UID)</li>
+        <li>Status verifikasi email</li>
+        <li>Saldo Poin/Bintang milik Anda</li>
+      </ul>
+
+      <p style="margin-top:18px"><strong>2.3 Data Pembelian (Google Play Billing)</strong></p>
+      <p>Jika Anda melakukan pembelian produk in-app (seperti paket 7.000, 10.000, atau 20.000 Bintang), transaksi diproses secara langsung oleh <strong>Google Play Store</strong>. Kami tidak mengumpulkan atau menyimpan informasi kartu kredit, rekening bank, atau detail pembayaran sensitif Anda.</p>
+
+      <p style="margin-top:18px"><strong>2.4 Data Keamanan dan Integritas Layanan (Firebase App Check &amp; Play Integrity)</strong></p>
+      <p>Untuk menjaga keandalan sistem, memverifikasi keaslian aplikasi resmi, serta mencegah akses yang tidak sah, aplikasi menggunakan token integritas perangkat melalui layanan Play Integrity milik Google.</p>
+
+      <p style="margin-top:18px"><strong>2.5 Data Iklan (Google AdMob)</strong></p>
+      <p>Aplikasi ini menggunakan <strong>Google AdMob</strong> untuk menampilkan iklan banner. AdMob dapat mengumpulkan data perangkat (seperti Advertising ID, Alamat IP, model perangkat, dan data interaksi iklan) sesuai dengan kebijakan privasi Google.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span> Penggunaan Data</h2>
+      <ul>
+        <li><strong>Pemrosesan Dokumen:</strong> Data isi CV hanya digunakan di dalam HP Anda untuk merender file PDF.</li>
+        <li><strong>Manajemen Akun &amp; Poin:</strong> Firebase Auth &amp; Cloud Firestore digunakan untuk mengautentikasi pengguna, memverifikasi email, serta mencatat saldo Bintang milik Anda.</li>
+        <li><strong>Keamanan:</strong> Token Firebase App Check digunakan untuk memastikan koneksi ke server berasal dari aplikasi resmi.</li>
+        <li><strong>Monetisasi &amp; Iklan:</strong> Data AdMob digunakan oleh Google untuk menayangkan iklan yang relevan serta mendeteksi saldo pengguna agar iklan dapat disembunyikan bagi pengguna dengan saldo Bintang tertentu.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span> Layanan Pihak Ketiga</h2>
+      <p>Kami bekerja sama dengan layanan pihak ketiga tepercaya dari Google yang memproses data sesuai dengan kebijakan privasi mereka masing-masing:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Firebase &amp; Authentication</a> (Autentikasi &amp; Database Poin)</li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Billing</a> (Pemrosesan Transaksi Pembelian In-App)</li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google AdMob</a> (Jaringan Layanan Iklan)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span> Penyimpanan dan Keamanan Data</h2>
+      <ul>
+        <li><strong>Penyimpanan Lokal:</strong> Draf CV dan dokumen Anda tersimpan aman di ruang penyimpanan lokal HP Anda.</li>
+        <li><strong>Penyimpanan Cloud:</strong> Data email dan saldo Bintang Anda tersimpan secara aman di database Google Cloud Firebase yang dilindungi oleh sistem keamanan Firebase App Check (Play Integrity).</li>
+      </ul>
+    </section>
+
+    <section id="hapus-akun">
+      <h2><span class="num">6</span> Hak dan Penghapusan Akun &amp; Data Anda</h2>
+      <p><strong>6.1 Penghapusan Data Dokumen Lokal</strong></p>
+      <p>Anda dapat menghapus seluruh draf dan isi CV kapan saja secara langsung melalui menu di dalam aplikasi, atau dengan menghapus data aplikasi (<em>Clear Data</em> / <em>Uninstall</em>) pada pengaturan perangkat Anda.</p>
+
+      <p style="margin-top:16px"><strong>6.2 Prosedur Permintaan Penghapusan Akun &amp; Data Cloud</strong></p>
+      <p>Pengguna aplikasi <strong>Pembuat Lamaran Kerja</strong> yang dikelola oleh <strong>Anseb Studio</strong> dapat mengajukan permohonan penghapusan akun beserta seluruh data terkait kapan saja melalui langkah berikut:</p>
+      <ol>
+        <li>Kirim email ke <strong>anseb734@gmail.com</strong> menggunakan alamat email yang terdaftar pada akun aplikasi Anda.</li>
+        <li>Gunakan subjek email: <strong>Permintaan Hapus Akun - Pembuat Lamaran Kerja</strong>.</li>
+        <li>Cantumkan alamat email akun yang ingin dihapus di dalam isi pesan untuk proses verifikasi kepemilikan akun.</li>
+      </ol>
+
+      <div class="highlight">
+        <strong>Jenis Data yang Dihapus dan Masa Retensi:</strong> Setelah permintaan diverifikasi, seluruh data akun Firebase Authentication (alamat email dan User ID/UID) serta data Cloud Firestore (profil dan sisa saldo Bintang) akan dihapus secara permanen dalam waktu maksimal <strong>7 hari kerja</strong>. Tidak ada data pribadi pengguna yang tetap disimpan setelah proses penghapusan selesai.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">7</span> Privasi Anak</h2>
+      <p>Aplikasi ini tidak ditujukan untuk anak-anak di bawah usia 13 tahun, dan kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak di bawah usia tersebut.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">8</span> Izin Perangkat (Permissions)</h2>
+      <p>Aplikasi meminta izin berikut untuk beroperasi dengan baik:</p>
+      <ul>
+        <li><strong>INTERNET:</strong> Diperlukan untuk autentikasi akun Firebase, sinkronisasi poin, verifikasi App Check, dan penayangan iklan AdMob.</li>
+        <li><strong>READ/WRITE_EXTERNAL_STORAGE &amp; Media:</strong> Diperlukan untuk memilih pas foto profil dari galeri serta menyimpan file PDF CV ke memori perangkat.</li>
+        <li><strong>BILLING:</strong> Diperlukan untuk memproses pembelian paket Bintang via Google Play.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">9</span> Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini secara berkala. Perubahan akan berlaku setelah halaman ini diperbarui dengan tanggal "Terakhir diperbarui" yang baru.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">10</span> Kontak Kami</h2>
+      <p>Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini atau ingin mengajukan penghapusan akun, silakan hubungi kami melalui:</p>
+      <div class="contact-box">
+        <div class="contact-row">
+          <span class="contact-label">Pengembang</span>
+          <span><strong>Anseb Studio</strong></span>
         </div>
-
-        <p style="margin-top:20px"><strong>2.2 Data Akun Pengguna (Firebase Auth &amp; Firestore)</strong></p>
-        <p>Saat Anda membuat akun atau masuk (Login) menggunakan Email atau Google Sign-In, kami mengumpulkan data berikut untuk mengelola akun Anda:</p>
-        <ul>
-          <li>Alamat Email dan User ID unik (UID)</li>
-          <li>Status verifikasi email</li>
-          <li>Saldo Poin/Bintang milik Anda</li>
-        </ul>
-
-        <p style="margin-top:20px"><strong>2.3 Data Pembelian (Google Play Billing)</strong></p>
-        <p>Jika Anda melakukan pembelian produk in-app (seperti paket 7.000, 10.000, atau 20.000 Bintang), transaksi diproses secara langsung oleh <strong>Google Play Store</strong>. Kami tidak mengumpulkan atau menyimpan informasi kartu kredit, rekening bank, atau detail pembayaran sensitif Anda.</p>
-
-        <p style="margin-top:20px"><strong>2.4 Data Keamanan dan Integritas (Firebase App Check &amp; Play Integrity)</strong></p>
-        <p>Untuk melindungi aplikasi dari aktivitas bot, peretasan, dan aplikasi bajakan (Mod APK), aplikasi mengumpulkan token integritas perangkat melalui API Play Integrity milik Google.</p>
-
-        <p style="margin-top:20px"><strong>2.5 Data Iklan (Google AdMob)</strong></p>
-        <p>Aplikasi ini menggunakan <strong>Google AdMob</strong> untuk menampilkan iklan banner. AdMob dapat mengumpulkan data perangkat (seperti Advertising ID, Alamat IP, model perangkat, dan data interaksi iklan) sesuai dengan kebijakan privasi Google.</p>
-      </section>
-
-      <section>
-        <h2><span class="num">3</span> Penggunaan Data</h2>
-        <ul>
-          <li><strong>Pemrosesan Dokumen:</strong> Data isi CV hanya digunakan di dalam HP Anda untuk merender file PDF.</li>
-          <li><strong>Manajemen Akun &amp; Poin:</strong> Firebase Auth &amp; Cloud Firestore digunakan untuk mengautentikasi pengguna, memverifikasi email, serta mencatat saldo Bintang milik Anda.</li>
-          <li><strong>Keamanan:</strong> Token Firebase App Check digunakan untuk memastikan koneksi ke server berasal dari aplikasi resmi.</li>
-          <li><strong>Monetisasi &amp; Iklan:</strong> Data AdMob digunakan oleh Google untuk menayangkan iklan yang relevan serta mendeteksi saldo pengguna agar iklan dapat disembunyikan bagi pengguna dengan saldo Bintang tertentu.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2><span class="num">4</span> Layanan Pihak Ketiga</h2>
-        <p>Kami bekerja sama dengan layanan pihak ketiga tepercaya dari Google yang memproses data sesuai dengan kebijakan privasi mereka masing-masing:</p>
-        <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Firebase &amp; Authentication</a> (Autentikasi &amp; Database Poin)</li>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Billing</a> (Pemrosesan Transaksi Pembelian In-App)</li>
-          <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google AdMob</a> (Jaringan Layanan Iklan)</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2><span class="num">5</span> Penyimpanan dan Keamanan Data</h2>
-        <ul>
-          <li><strong>Penyimpanan Lokal:</strong> Draf CV dan dokumen Anda tersimpan aman di ruang penyimpanan lokal HP Anda.</li>
-          <li><strong>Penyimpanan Cloud:</strong> Data email dan saldo Bintang Anda tersimpan secara aman di database Google Cloud Firebase yang dilindungi oleh sistem keamanan Firebase App Check (Play Integrity).</li>
-        </ul>
-      </section>
-
-      <section id="hapus-akun">
-        <h2><span class="num">6</span> Hak dan Penghapusan Akun &amp; Data Anda</h2>
-        <p><strong>6.1 Penghapusan Data Dokumen Lokal</strong></p>
-        <p>Anda dapat menghapus seluruh draf dan isi CV kapan saja secara langsung melalui menu di dalam aplikasi, atau dengan menghapus data aplikasi (<em>Clear Data</em> / <em>Uninstall</em>) pada pengaturan perangkat Anda.</p>
-
-        <p style="margin-top:16px"><strong>6.2 Prosedur Permintaan Penghapusan Akun &amp; Data Cloud</strong></p>
-        <p>Pengguna aplikasi <strong>Pembuat Lamaran Kerja</strong> yang dikelola oleh <strong>Anseb Studio</strong> dapat mengajukan permohonan penghapusan akun beserta seluruh data terkait kapan saja melalui langkah berikut:</p>
-        <ol>
-          <li>Kirim email ke <strong>anseb541@gmail.com</strong> menggunakan alamat email yang terdaftar pada akun aplikasi Anda.</li>
-          <li>Gunakan subjek email: <strong>Permintaan Hapus Akun - Pembuat Lamaran Kerja</strong>.</li>
-          <li>Cantumkan alamat email akun yang ingin dihapus di dalam isi pesan untuk proses verifikasi kepemilikan akun.</li>
-        </ol>
-
-        <div class="highlight">
-          <strong>Jenis Data yang Dihapus dan Masa Retensi:</strong> Setelah permintaan diverifikasi, seluruh data akun Firebase Authentication (alamat email dan User ID/UID) serta data Cloud Firestore (profil dan sisa saldo Bintang) akan dihapus secara permanen dalam waktu maksimal <strong>7 hari kerja</strong>. Tidak ada data pribadi pengguna yang tetap disimpan setelah proses penghapusan selesai.
+        <div class="contact-row">
+          <span class="contact-label">Email Dukungan</span>
+          <span><strong>anseb734@gmail.com</strong></span>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <section>
-        <h2><span class="num">7</span> Privasi Anak</h2>
-        <p>Aplikasi ini tidak ditujukan untuk anak-anak di bawah usia 13 tahun, dan kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak di bawah usia tersebut.</p>
-      </section>
-
-      <section>
-        <h2><span class="num">8</span> Izin Perangkat (Permissions)</h2>
-        <p>Aplikasi meminta izin berikut untuk beroperasi dengan baik:</p>
-        <ul>
-          <li><strong>INTERNET:</strong> Diperlukan untuk autentikasi akun Firebase, sinkronisasi poin, verifikasi App Check, dan penayangan iklan AdMob.</li>
-          <li><strong>READ/WRITE_EXTERNAL_STORAGE &amp; Media:</strong> Diperlukan untuk memilih pas foto profil dari galeri serta menyimpan file PDF CV ke memori perangkat.</li>
-          <li><strong>BILLING:</strong> Diperlukan untuk memproses pembelian paket Bintang via Google Play.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2><span class="num">9</span> Perubahan Kebijakan Privasi</h2>
-        <p>Kami dapat memperbarui Kebijakan Privasi ini secara berkala. Perubahan akan berlaku setelah halaman ini diperbarui dengan tanggal "Terakhir diperbarui" yang baru.</p>
-      </section>
-
-      <section>
-        <h2><span class="num">10</span> Kontak Kami</h2>
-        <p>Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini atau ingin mengajukan penghapusan akun, silakan hubungi kami melalui:</p>
-        <div class="contact-box">
-          <div class="contact-row">
-            <span class="contact-label">Pengembang</span>
-            <span><strong>Anseb Studio</strong></span>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">Email Dukungan</span>
-            <span><strong>anseb541@gmail.com</strong></span>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      © <span id="year"></span> Pembuat Lamaran Kerja (Anseb Studio). Seluruh hak dilindungi.
-    </footer>
-  </div>
+  <footer>
+    © <span id="year"></span> Pembuat Lamaran Kerja (Anseb Studio). Seluruh hak dilindungi.
+  </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
