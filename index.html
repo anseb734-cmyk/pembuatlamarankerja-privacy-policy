@@ -9,13 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --brand: #2F8BD2;
-    --brand-dark: #1E6DAA;
+    --accent: #374151;
+    --accent-dark: #111827;
     --text: #1F2937;
-    --text-muted: #5B6472;
-    --bg: #F7F9FC;
+    --text-muted: #4B5563;
+    --bg: #F5F6F8;
     --card-bg: #FFFFFF;
-    --border: #E3E8F0;
+    --surface-subtle: #F9FAFB;
+    --border: #E5E7EB;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -23,19 +24,25 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --text: #E8EAED;
-      --text-muted: #A0A8B4;
-      --bg: #12161C;
-      --card-bg: #1A1F27;
-      --border: #2A313C;
+      --accent: #4B5563;
+      --accent-dark: #F3F4F6;
+      --text: #E5E7EB;
+      --text-muted: #9CA3AF;
+      --bg: #111317;
+      --card-bg: #191C22;
+      --surface-subtle: #20242C;
+      --border: #2B303B;
     }
   }
   :root[data-theme="dark"] {
-    --text: #E8EAED;
-    --text-muted: #A0A8B4;
-    --bg: #12161C;
-    --card-bg: #1A1F27;
-    --border: #2A313C;
+    --accent: #4B5563;
+    --accent-dark: #F3F4F6;
+    --text: #E5E7EB;
+    --text-muted: #9CA3AF;
+    --bg: #111317;
+    --card-bg: #191C22;
+    --surface-subtle: #20242C;
+    --border: #2B303B;
   }
 
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
@@ -46,28 +53,29 @@
     font-family: 'Inter', -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
   .hero {
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    background: linear-gradient(135deg, #272B33 0%, #16191E 100%);
     padding: 56px 24px 72px;
     text-align: center;
-    color: #ffffff;
+    color: #F9FAFB;
     padding-top: calc(56px + env(safe-area-inset-top, 0px));
   }
 
   .hero-icon {
     width: 64px;
     height: 64px;
-    background: rgba(255,255,255,0.18);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .hero h1 {
@@ -75,11 +83,12 @@
     font-size: clamp(22px, 5vw, 30px);
     font-weight: 700;
     margin-bottom: 8px;
+    letter-spacing: -0.01em;
   }
 
   .hero p {
     font-size: 15px;
-    opacity: 0.92;
+    color: #D1D5DB;
   }
 
   .container {
@@ -94,14 +103,14 @@
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 36px 32px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
   }
 
   .updated-badge {
     display: inline-block;
     font-size: 13px;
     color: var(--text-muted);
-    background: var(--bg);
+    background: var(--surface-subtle);
     border: 1px solid var(--border);
     padding: 6px 14px;
     border-radius: 100px;
@@ -115,17 +124,12 @@
     font-family: 'Poppins', sans-serif;
     font-size: 18px;
     font-weight: 600;
-    color: var(--brand-dark);
+    color: var(--accent-dark);
     margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 10px;
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) h2 { color: #6FB8E8; }
-  }
-  :root[data-theme="dark"] h2 { color: #6FB8E8; }
 
   h2 .num {
     display: inline-flex;
@@ -133,23 +137,24 @@
     justify-content: center;
     width: 26px;
     height: 26px;
-    background: var(--brand);
-    color: white;
+    background: var(--accent);
+    color: #FFFFFF;
     border-radius: 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     flex-shrink: 0;
   }
 
   p { color: var(--text); font-size: 15px; margin-bottom: 10px; }
   p.muted { color: var(--text-muted); }
 
-  ul { margin: 10px 0 10px 4px; padding-left: 20px; }
-  li { margin-bottom: 6px; font-size: 15px; }
+  ul, ol { margin: 10px 0 12px 4px; padding-left: 20px; }
+  li { margin-bottom: 6px; font-size: 15px; color: var(--text); }
 
   .highlight {
-    background: rgba(47, 139, 210, 0.08);
-    border-left: 3px solid var(--brand);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
     padding: 14px 16px;
     border-radius: 10px;
     font-size: 14.5px;
@@ -158,14 +163,19 @@
 
   strong { font-weight: 600; }
 
-  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(47,139,210,0.3); }
-  a:hover { border-bottom-color: var(--brand); }
+  a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--text-muted);
+    transition: opacity 0.15s ease;
+  }
+  a:hover { opacity: 0.75; }
 
   .contact-box {
-    background: var(--bg);
+    background: var(--surface-subtle);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px;
+    padding: 16px 20px;
     margin-top: 12px;
   }
   .contact-row {
@@ -201,7 +211,7 @@
 
   <div class="container">
     <div class="card">
-      <span class="updated-badge">Terakhir diperbarui: <strong>09 November 2026</strong></span>
+      <span class="updated-badge">Terakhir diperbarui: <strong>03 Desember 2026</strong></span>
 
       <section>
         <h2><span class="num">1</span> Pendahuluan</h2>
@@ -264,12 +274,22 @@
         </ul>
       </section>
 
-      <section>
-        <h2><span class="num">6</span> Hak dan Penghapusan Data Anda</h2>
-        <ul>
-          <li><strong>Data Dokumen:</strong> Anda dapat menghapus seluruh isi CV kapan saja di dalam aplikasi atau dengan menghapus data aplikasi (*Clear Data* / *Uninstall*) pada pengaturan perangkat Anda.</li>
-          <li><strong>Penghapusan Akun &amp; Data Cloud:</strong> Anda dapat mengajukan permohonan penghapusan akun Firebase dan saldo poin Anda dengan menghubungi email dukungan kami di bawah ini.</li>
-        </ul>
+      <section id="hapus-akun">
+        <h2><span class="num">6</span> Hak dan Penghapusan Akun &amp; Data Anda</h2>
+        <p><strong>6.1 Penghapusan Data Dokumen Lokal</strong></p>
+        <p>Anda dapat menghapus seluruh draf dan isi CV kapan saja secara langsung melalui menu di dalam aplikasi, atau dengan menghapus data aplikasi (<em>Clear Data</em> / <em>Uninstall</em>) pada pengaturan perangkat Anda.</p>
+
+        <p style="margin-top:16px"><strong>6.2 Prosedur Permintaan Penghapusan Akun &amp; Data Cloud</strong></p>
+        <p>Pengguna aplikasi <strong>Pembuat Lamaran Kerja</strong> yang dikelola oleh <strong>Anseb Studio</strong> dapat mengajukan permohonan penghapusan akun beserta seluruh data terkait kapan saja melalui langkah berikut:</p>
+        <ol>
+          <li>Kirim email ke <strong>anseb541@gmail.com</strong> menggunakan alamat email yang terdaftar pada akun aplikasi Anda.</li>
+          <li>Gunakan subjek email: <strong>Permintaan Hapus Akun - Pembuat Lamaran Kerja</strong>.</li>
+          <li>Cantumkan alamat email akun yang ingin dihapus di dalam isi pesan untuk proses verifikasi kepemilikan akun.</li>
+        </ol>
+
+        <div class="highlight">
+          <strong>Jenis Data yang Dihapus dan Masa Retensi:</strong> Setelah permintaan diverifikasi, seluruh data akun Firebase Authentication (alamat email dan User ID/UID) serta data Cloud Firestore (profil dan sisa saldo Bintang) akan dihapus secara permanen dalam waktu maksimal <strong>7 hari kerja</strong>. Tidak ada data pribadi pengguna yang tetap disimpan setelah proses penghapusan selesai.
+        </div>
       </section>
 
       <section>
